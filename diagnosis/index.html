@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>【テスト版】食事のクセ診断｜BODY / RESET</title>
+<title>【テスト版】食事のクセ診断｜&amp;life</title>
 <meta name="description" content="18問・約3分。あなたがまだ気づいていない食事のクセを、6つの視点で見える化する無料診断。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -50,7 +50,8 @@
   /* ヘッダー */
   .site-head { background: var(--surface); border-bottom: 1px solid var(--line); }
   .site-head .wrap { display: flex; align-items: center; height: 60px; }
-  .logo { font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 18px; letter-spacing: .12em; color: var(--sage); }
+  .logo .amp { color: var(--sage); margin-right: 1px; }
+  .logo { font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 24px; letter-spacing: .02em; color: var(--ink); }
   .screen { display: none; }
   .screen.active { display: block; }
 
@@ -176,7 +177,7 @@ function dgImgFallback(img) {
 <div class="preview-bar" role="note"><strong>TEST</strong>開発中・テスト版です。LINE登録・無料相談の予約・お申し込みはまだできません。</div>
 
 
-<header class="site-head"><div class="wrap"><div class="logo">BODY / RESET</div></div></header>
+<header class="site-head"><div class="wrap"><div class="logo"><span class="amp">&amp;</span>life</div></div></header>
 
 <!-- ===== トップ ===== -->
 <section class="screen active" id="screen-top">
@@ -204,7 +205,7 @@ function dgImgFallback(img) {
     </div>
     </div>
     <p class="note">※この診断は食事の傾向を知るためのセルフチェックで、医療的な診断ではありません。回答はこの端末の中だけで計算され、どこにも送信・保存されません。</p>
-    <footer>BODY / RESET</footer>
+    <footer>© &amp;life（ANDLIFE LAB）</footer>
   </div>
 </section>
 
@@ -266,7 +267,7 @@ function dgImgFallback(img) {
       <button class="btn ghost" id="retry-btn" style="margin-top:16px">もう一度診断する</button>
     </div>
     <p class="note">※この診断は食事の傾向を知るためのセルフチェックで、医療的な診断ではありません。持病のある方・通院中の方は、医師にご相談ください。</p>
-    <footer>BODY / RESET</footer>
+    <footer>© &amp;life（ANDLIFE LAB）</footer>
   </div>
 </section>
 
