@@ -52,8 +52,8 @@
   /* ヘッダー */
   .site-head { background: var(--surface); border-bottom: 1px solid var(--line); }
   .site-head .wrap { display: flex; align-items: center; height: 60px; }
-  .logo { display: inline-block; background: #122c26; color: #c9f36b; font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 20px; letter-spacing: .01em; line-height: 1; padding: 7px 12px 8px; border-radius: 4px; }
-  .logo .amp { color: #c9f36b; margin-right: 1px; }
+  .logo { display: block; line-height: 0; }
+  .logo-img { display: block; height: 40px; width: auto; }
   .screen { display: none; }
   .screen.active { display: block; }
 
@@ -179,7 +179,7 @@ function dgImgFallback(img) {
 <div class="preview-bar" role="note"><strong>TEST</strong>開発中・テスト版です。LINEの友だち追加はできますが、無料相談の予約・お申し込みはまだできません。</div>
 
 
-<header class="site-head"><div class="wrap"><div class="logo"><span class="amp">&amp;</span>life</div></div></header>
+<header class="site-head"><div class="wrap"><div class="logo"><img class="logo-img" src="../assets/lp/logo-script-h120.png" alt="&amp;life" width="76" height="40"></div></div></header>
 
 <!-- ===== トップ ===== -->
 <section class="screen active" id="screen-top">

@@ -108,9 +108,9 @@
   header { background: var(--white); border-bottom: 1px solid var(--line); }
   header .wrap { display: flex; justify-content: space-between; align-items: center; height: 60px; max-width: 1100px; }
   .logo { font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 18px; letter-spacing: .12em; color: var(--teal); }
-  .logo { display: inline-block; background: #122c26; color: #c9f36b; font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 20px; letter-spacing: .01em; line-height: 1; padding: 7px 12px 8px; border-radius: 4px; }
-  .logo .amp { color: #c9f36b; margin-right: 1px; }
-  .foot-logo { display: block; width: 64px; height: 64px; border-radius: 8px; margin: 0 0 12px; }
+  .logo { display: block; line-height: 0; }
+  .logo-img { display: block; height: 40px; width: auto; }
+  .foot-logo { display: block; height: 60px; width: auto; margin: 0 0 12px; }
   .brand-line { font-weight: 700; color: var(--teal-deep); }
   .logo small { font-family: "Noto Sans JP", sans-serif; font-size: 10px; font-weight: 500; color: var(--muted); letter-spacing: 0; }
   .head-link[aria-disabled="true"] { color: #8b9699; border-color: #c4ccce; background: none !important; }
@@ -360,7 +360,7 @@ function lpImgFallback(img) {
 
 <header>
   <div class="wrap">
-    <div class="logo"><span class="amp">&amp;</span>life</div>
+    <div class="logo"><img class="logo-img" src="../assets/lp/logo-script-h120.png" alt="&amp;life" width="76" height="40"></div>
     <a class="head-link cta-line" data-off="無料相談（準備中）" href="#">無料相談</a>
   </div>
 </header>
@@ -708,7 +708,7 @@ function lpImgFallback(img) {
   <div class="wrap">
     <p class="note">※本サービスは食生活の改善を支援するもので、医療行為・診断・治療ではありません。効果には個人差があります。<br>※写真はイメージです。<br>※このページはサービス設計用のたたき案です。相談予約は準備中です。</p>
     <p class="note">特定商取引法に基づく表記（準備中）／プライバシーポリシー（準備中）</p>
-    <img class="foot-logo" src="../assets/lp/logo-180.png" alt="&amp;life" width="64" height="64">
+    <img class="foot-logo" src="../assets/lp/logo-script-h120.png" alt="&amp;life" width="114" height="60">
     <p class="note brand-line">健康を、人生のブレーキからアクセルへ。</p>
     <p class="note">© &amp;life（ANDLIFE LAB）</p>
   </div>
