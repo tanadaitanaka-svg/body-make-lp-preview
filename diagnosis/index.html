@@ -51,7 +51,9 @@
   .btn[aria-disabled="true"] { background: #a9b1b4; pointer-events: none; }
   /* ヘッダー */
   .site-head { background: var(--surface); border-bottom: 1px solid var(--line); }
-  .site-head .wrap { display: flex; align-items: center; height: 60px; }
+  .site-head .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .head-link { font-size: 13px; font-weight: 700; color: #fff; background: var(--line-green); text-decoration: none; border: 1.5px solid var(--line-green); border-radius: 4px; padding: 6px 12px; }
+  .head-link[aria-disabled="true"] { color: #8b9699; border-color: #c4ccce; background: none; pointer-events: none; }
   .logo { display: block; line-height: 0; }
   .logo-img { display: block; height: 40px; width: auto; }
   .screen { display: none; }
@@ -180,7 +182,7 @@ function dgImgFallback(img) {
 <div class="preview-bar" role="note"><strong>TEST</strong>開発中・テスト版です。LINEの友だち追加はできますが、無料相談の予約・お申し込みはまだできません。</div>
 
 
-<header class="site-head"><div class="wrap"><div class="logo"><img class="logo-img" src="../assets/lp/logo-script-h120.png" alt="&amp;life" width="76" height="40"></div></div></header>
+<header class="site-head"><div class="wrap"><div class="logo"><img class="logo-img" src="../assets/lp/logo-script-h120.png" alt="&amp;life" width="76" height="40"></div><a class="head-link" id="head-line" href="#" target="_blank" rel="noopener">LINEで無料相談</a></div></header>
 
 <!-- ===== トップ ===== -->
 <section class="screen active" id="screen-top">
@@ -471,10 +473,13 @@ $("retry-btn").addEventListener("click", () => { answers.fill(null); current = 0
 /* ===== LINE ===== */
 if (LINE_URL) {
   $("line-btn").href = LINE_URL;
+  $("head-line").href = LINE_URL;
 } else {
   $("line-btn").setAttribute("aria-disabled", "true");
   $("line-btn").textContent = "LINEの受付は準備中です";
   $("line-note").textContent = "※LINE公式アカウントを準備しています。";
+  $("head-line").setAttribute("aria-disabled", "true");
+  $("head-line").textContent = "LINE相談（準備中）";
 }
 </script>
 </body>
