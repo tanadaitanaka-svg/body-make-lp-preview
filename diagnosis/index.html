@@ -7,6 +7,8 @@
 <meta name="description" content="18問・約3分。あなたがまだ気づいていない食事のクセを、6つの視点で見える化する無料診断。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="icon" href="../assets/lp/logo.png">
+<link rel="apple-touch-icon" href="../assets/lp/logo-180.png">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -50,8 +52,8 @@
   /* ヘッダー */
   .site-head { background: var(--surface); border-bottom: 1px solid var(--line); }
   .site-head .wrap { display: flex; align-items: center; height: 60px; }
-  .logo .amp { color: var(--sage); margin-right: 1px; }
-  .logo { font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 24px; letter-spacing: .02em; color: var(--ink); }
+  .logo { display: inline-block; background: #122c26; color: #c9f36b; font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 20px; letter-spacing: .01em; line-height: 1; padding: 7px 12px 8px; border-radius: 4px; }
+  .logo .amp { color: #c9f36b; margin-right: 1px; }
   .screen { display: none; }
   .screen.active { display: block; }
 
@@ -174,7 +176,7 @@ function dgImgFallback(img) {
 </style>
 </head>
 <body>
-<div class="preview-bar" role="note"><strong>TEST</strong>開発中・テスト版です。LINE登録・無料相談の予約・お申し込みはまだできません。</div>
+<div class="preview-bar" role="note"><strong>TEST</strong>開発中・テスト版です。LINEの友だち追加はできますが、無料相談の予約・お申し込みはまだできません。</div>
 
 
 <header class="site-head"><div class="wrap"><div class="logo"><span class="amp">&amp;</span>life</div></div></header>
@@ -274,7 +276,7 @@ function dgImgFallback(img) {
 <script>
 /* ===== 設定 ===== */
 // LINE公式アカウントの友だち追加URL。決まったらここに入れる（空のままだと「準備中」と表示）
-const LINE_URL = "";
+const LINE_URL = "https://lin.ee/nFChfP0"; // 2026-11-30 ユーザー承認で接続
 
 /* ===== 6つの視点と18問（「あてはまる」ほどクセが強い） ===== */
 const AREAS = [

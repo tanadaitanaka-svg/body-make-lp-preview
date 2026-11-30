@@ -7,6 +7,8 @@
 <meta name="description" content="生活に合わせて整えるボディメイク。1・2・3か月から選べます。毎週30分のオンライン面談とLINEで、栄養士が気持ちを受け止めながら、忙しい毎日に先回りして次の一手を一緒に考えます。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="icon" href="../assets/lp/logo.png">
+<link rel="apple-touch-icon" href="../assets/lp/logo-180.png">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
 <!--
   たたき案（2026-11-26）
@@ -106,8 +108,9 @@
   header { background: var(--white); border-bottom: 1px solid var(--line); }
   header .wrap { display: flex; justify-content: space-between; align-items: center; height: 60px; max-width: 1100px; }
   .logo { font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 18px; letter-spacing: .12em; color: var(--teal); }
-  .logo { font-size: 24px; letter-spacing: .02em; color: var(--ink); }
-  .logo .amp { color: var(--teal); margin-right: 1px; }
+  .logo { display: inline-block; background: #122c26; color: #c9f36b; font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 20px; letter-spacing: .01em; line-height: 1; padding: 7px 12px 8px; border-radius: 4px; }
+  .logo .amp { color: #c9f36b; margin-right: 1px; }
+  .foot-logo { display: block; width: 64px; height: 64px; border-radius: 8px; margin: 0 0 12px; }
   .brand-line { font-weight: 700; color: var(--teal-deep); }
   .logo small { font-family: "Noto Sans JP", sans-serif; font-size: 10px; font-weight: 500; color: var(--muted); letter-spacing: 0; }
   .head-link[aria-disabled="true"] { color: #8b9699; border-color: #c4ccce; background: none !important; }
@@ -352,7 +355,7 @@ function lpImgFallback(img) {
 </style>
 </head>
 <body>
-<div class="preview-bar" role="note"><strong>TEST</strong>開発中・テスト版です。LINE登録・無料相談の予約・お申し込みはまだできません。</div>
+<div class="preview-bar" role="note"><strong>TEST</strong>開発中・テスト版です。LINEの友だち追加はできますが、無料相談の予約・お申し込みはまだできません。</div>
 
 
 <header>
@@ -666,7 +669,7 @@ function lpImgFallback(img) {
     </div>
     <ol class="flow-steps">
       <li><b>STEP 1</b><h3>無料の食事クセ診断（任意）</h3><p>18問・約3分。今の食べ方のクセを知るところから。</p></li>
-      <li><b>STEP 2</b><h3>LINEで友だち追加</h3><p>無料相談の予約もLINEから。<span class="prep">準備中</span></p></li>
+      <li><b>STEP 2</b><h3>LINEで友だち追加</h3><p>友だち追加は無料です。<span class="prep">相談予約の受付は準備中</span></p></li>
       <li><b>STEP 3</b><h3>無料個別相談（30分・オンライン）</h3><p>目指したい姿と今の生活を整理し、最初の一歩をお持ち帰りいただきます。</p></li>
       <li><b>STEP 4</b><h3>コースを選んでお申し込み</h3><p>1・2・3か月から、あなたに合う期間を選べます。</p></li>
       <li><b>STEP 5</b><h3>毎週の面談とLINEで伴走スタート</h3><p>あなたの予定に合わせて、一緒に整えていきます。</p></li>
@@ -697,7 +700,7 @@ function lpImgFallback(img) {
       </ol>
     </div>
     <a class="btn cta-line" href="#">無料で自分に合う方法を相談する</a>
-    <span class="btn-sub">LINEから日時を予約できます（準備中）</span>
+    <span class="btn-sub">相談日時の予約方法は準備中です。まずはLINEで友だち追加してください。</span>
   </div>
 </section>
 
@@ -705,6 +708,7 @@ function lpImgFallback(img) {
   <div class="wrap">
     <p class="note">※本サービスは食生活の改善を支援するもので、医療行為・診断・治療ではありません。効果には個人差があります。<br>※写真はイメージです。<br>※このページはサービス設計用のたたき案です。相談予約は準備中です。</p>
     <p class="note">特定商取引法に基づく表記（準備中）／プライバシーポリシー（準備中）</p>
+    <img class="foot-logo" src="../assets/lp/logo-180.png" alt="&amp;life" width="64" height="64">
     <p class="note brand-line">健康を、人生のブレーキからアクセルへ。</p>
     <p class="note">© &amp;life（ANDLIFE LAB）</p>
   </div>
@@ -719,7 +723,7 @@ function lpImgFallback(img) {
 <script>
 
 // LINE公式アカウントの友だち追加URL。決まったらここに入れる（空のままだと「準備中」と表示）
-const LINE_URL = "";
+const LINE_URL = "https://lin.ee/nFChfP0"; // 2026-11-30 ユーザー承認で接続
 
 document.querySelectorAll(".cta-line").forEach((a) => {
   if (LINE_URL) {
