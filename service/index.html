@@ -144,20 +144,6 @@
   .fv .who { font-size: 15px; color: var(--muted); line-height: 1.8; margin-bottom: 10px; }
   .fv .sub { font-size: 16px; font-weight: 700; margin-bottom: 22px; }
 
-  /* ---------- 2. 生活シーン（ティールの帯） ---------- */
-  .band { background: var(--teal-soft); padding-bottom: 110px; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 48px), 50% 100%, 0 calc(100% - 48px)); }
-  .band .head h2 { color: #fff; }
-  .band .head .en { color: #fff; opacity: .9; }
-  .band .head h2::after { background: #fff; opacity: .8; }
-  .scenes { display: grid; gap: 16px; }
-  .scene { background: var(--white); display: grid; grid-template-columns: 112px 1fr; align-items: stretch; }
-  .scene .photo { min-height: 112px; }
-  .scene .photo .fig { width: 30%; }
-  .scene .photo .cap { left: 6px; top: 6px; font-size: 10px; padding: 2px 6px; }
-  .scene .body { padding: 16px 16px 16px 18px; }
-  .scene .tag { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 16px; margin-bottom: 4px; }
-  .scene .tag b { font-family: "Montserrat", sans-serif; display: inline-grid; place-items: center; width: 28px; height: 28px; background: var(--mist); font-size: 14px; }
-  .scene p { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.8; }
 
   /* ---------- 3. 3本柱 ---------- */
   .pillars { display: grid; gap: 20px; }
@@ -306,9 +292,6 @@
     h2 { font-size: 32px; }
     .pillars, .courses, .ways { grid-template-columns: repeat(3, 1fr); }
     .incl { grid-template-columns: 1fr 1fr; }
-    .scenes { grid-template-columns: repeat(3, 1fr); }
-    .scene { grid-template-columns: 1fr; }
-    .scene .photo { aspect-ratio: 4 / 3; }
     .profile { grid-template-columns: 300px 1fr; align-items: center; }
     .sticky-cta { max-width: 640px; margin: 0 auto; }
   }
@@ -333,8 +316,96 @@
     .narrow .wrap { max-width: 820px; margin-left: auto; margin-right: auto; }
     .lead { max-width: 760px; margin-left: auto; margin-right: auto; }
   }
+
+  /* =========================================================
+     2026-12-02 アートディレクション（FWA / Webby を目標に）
+     ・同じ一人の1日を追う（朝の鏡 → 昼 → 夜 → 週末）
+     ・大きな文字の階層、余白、時刻のタイポグラフィ
+     ・スクロールで静かに現れる。動きを減らす設定では動かさない
+     ========================================================= */
+  :root { --ease: cubic-bezier(.2,.7,.2,1); --logo-green: #0b3f24; }
+  body { font-feature-settings: "palt"; }
+  ::selection { background: var(--teal); color: #fff; }
+  a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+  /* 見出し：英字ラベルに細い線、日本語は字間を詰めて大きく */
+  .head .en { display: inline-flex; align-items: center; gap: 10px; }
+  .head .en::before, .head .en::after { content: ""; width: 18px; height: 1px; background: currentColor; opacity: .6; }
+  h2 { font-size: clamp(24px, 6.4vw, 40px); letter-spacing: .04em; line-height: 1.45; }
+
+  /* ボタン：押せる感じを強く */
+  .btn { position: relative; transition: transform .25s var(--ease), box-shadow .25s var(--ease), opacity .2s; box-shadow: 0 6px 18px rgba(6,199,85,.22); }
+  .btn::after { content: "→"; margin-left: 4px; transition: transform .25s var(--ease); }
+  .btn:hover { opacity: 1; transform: translateY(-2px); box-shadow: 0 10px 26px rgba(6,199,85,.3); }
+  .btn:hover::after { transform: translateX(4px); }
+  .btn[aria-disabled="true"]::after { content: none; }
+
+  /* FV：見出しを一行ずつ、写真は幕が開くように */
+  .fv h1 .ln { display: block; }
+  .fv .photo { overflow: hidden; }
+  .scene-cap {
+    position: absolute; left: 14px; bottom: 14px; z-index: 4; display: inline-flex; align-items: baseline; gap: 8px;
+    background: rgba(255,255,255,.92); backdrop-filter: blur(6px); padding: 6px 12px; font-size: 12px; font-weight: 700; color: var(--ink);
+  }
+  .scene-cap b, .day-time b { font-family: "Montserrat", sans-serif; font-variant-numeric: tabular-nums; letter-spacing: .04em; }
+  .scene-cap b { color: var(--teal); font-size: 14px; }
+
+  /* 1日のタイムライン */
+  .day { background: linear-gradient(180deg, var(--white) 0%, var(--mist) 100%); padding-bottom: 96px; }
+  .day-line { list-style: none; margin: 0; padding: 0 0 0 22px; position: relative; display: grid; gap: 56px; }
+  .day-line::before { content: ""; position: absolute; left: 4px; top: 8px; bottom: 8px; width: 2px; background: var(--line); }
+  .day-line::after { content: ""; position: absolute; left: 4px; top: 8px; width: 2px; height: calc((100% - 16px) * var(--progress, 0)); background: var(--teal); transition: height .2s linear; }
+  .day-item { position: relative; }
+  .day-item::before { content: ""; position: absolute; left: -24px; top: 10px; width: 12px; height: 12px; border-radius: 50%; background: var(--white); border: 3px solid var(--teal); z-index: 1; }
+  .day-time { display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px; }
+  .day-time b { font-size: clamp(40px, 12vw, 72px); line-height: 1; color: var(--ink); font-weight: 600; }
+  .day-time span { font-size: 15px; font-weight: 900; color: var(--teal-deep); }
+  .day-photo { margin: 0; aspect-ratio: 4 / 3; border-radius: 4px; }
+  .day-text { font-size: 17px; font-weight: 700; line-height: 1.8; margin: 18px 0 12px; }
+  .day-move { position: relative; background: var(--white); border: 1px solid var(--line); border-radius: 14px; border-top-left-radius: 2px; padding: 12px 16px; font-size: 15px; line-height: 1.7; margin: 0; box-shadow: 0 6px 20px rgba(17,26,29,.06); }
+  .day-move span { display: block; font-size: 11px; font-weight: 700; color: var(--gold); letter-spacing: .08em; margin-bottom: 2px; }
+
+  /* スクロールで現れる（JSが有効なときだけ隠す） */
+  .js [data-reveal] { opacity: 0; transform: translateY(28px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
+  .js [data-reveal].is-in { opacity: 1; transform: none; }
+
+  @keyframes lineUp { from { opacity: 0; transform: translateY(.6em); } to { opacity: 1; transform: none; } }
+  @keyframes curtain { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0 0 0 0); } }
+  @keyframes softZoom { from { transform: scale(1.08); } to { transform: scale(1); } }
+  .js .fv .label { animation: lineUp .8s var(--ease) both; }
+  .js .fv h1 .ln { animation: lineUp .9s var(--ease) both; }
+  .js .fv h1 .ln:nth-child(1) { animation-delay: .12s; }
+  .js .fv h1 .ln:nth-child(2) { animation-delay: .26s; }
+  .js .fv .photo { animation: curtain 1.2s var(--ease) .2s both; }
+  .js .fv .photo .ph-img { animation: softZoom 2.4s var(--ease) .2s both; }
+  .js .fv-chips, .js .fv-bottom { animation: lineUp .9s var(--ease) .5s both; }
+
+  @media (min-width: 960px) {
+    .fv h1 { font-size: clamp(44px, 4vw, 56px); line-height: 1.35; }
+    .fv h1 .ln { white-space: nowrap; }
+    .fv-grid { grid-template-columns: 1.15fr 1fr; }
+    .day-line { padding-left: 0; gap: 96px; }
+    .day-line::before, .day-line::after { left: 50%; transform: translateX(-1px); }
+    .day-item { display: grid; grid-template-columns: 1fr 1fr; grid-template-areas: "photo time" "photo body"; column-gap: 88px; }
+    .day-item:nth-child(even) { grid-template-areas: "time photo" "body photo"; }
+    .day-item::before { left: 50%; top: 50%; transform: translate(-50%, -50%); }
+    .day-photo { grid-area: photo; }
+    .day-time { grid-area: time; align-self: end; margin-bottom: 4px; }
+    .day-body { grid-area: body; align-self: start; }
+    .day-item:nth-child(even) .day-time { justify-content: flex-end; }
+    .day-item:nth-child(even) .day-body { text-align: right; }
+    .day-item:nth-child(even) .day-move { border-top-left-radius: 14px; border-top-right-radius: 2px; text-align: left; }
+    .day-text { font-size: 20px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .js [data-reveal] { opacity: 1; transform: none; transition: none; }
+    .js .fv .label, .js .fv h1 .ln, .js .fv .photo, .js .fv .photo .ph-img, .js .fv-chips, .js .fv-bottom { animation: none; }
+    .btn, .btn::after { transition: none; }
+    .day-line::after { transition: none; }
+  }
 </style>
 <script>
+document.documentElement.classList.add("js");
 // 写真：assets/lp/ に .jpg → .png の順で探し、どちらもなければ仮の枠のまま
 function lpImgFallback(img) {
   if (!img.dataset.tried) { img.dataset.tried = "1"; img.src = img.src.replace(/\.jpg$/, ".png"); }
@@ -374,13 +445,14 @@ function lpImgFallback(img) {
   <div class="fv-grid">
     <div class="fv-copy">
       <span class="label">生活に合わせて整えるボディメイク</span>
-      <h1>忙しい毎日も<br>好きな自分でいたい</h1>
+      <h1><span class="ln">忙しい毎日も</span><span class="ln">好きな自分でいたい</span></h1>
     </div>
     <div class="fv-visual">
       <div class="photo">
         <span class="cap">写真（仮）：忙しく働く、きれいめな服装の女性と男性</span>
         <span class="fig a"></span><span class="fig b"></span>
-        <img class="ph-img" src="../assets/lp/hero.jpg" alt="忙しく働く、きれいめな服装の女性と男性" loading="lazy" onerror="lpImgFallback(this)">
+        <img class="ph-img" src="../assets/lp/hero.jpg" alt="出勤前、鏡の前で前向きな表情を見せる女性と男性" width="1536" height="1024" fetchpriority="high" onerror="lpImgFallback(this)">
+        <span class="scene-cap"><b>07:30</b>出勤前 鏡の前で</span>
       </div>
     </div>
     <div class="fv-chips">
@@ -403,7 +475,7 @@ function lpImgFallback(img) {
 <!-- ===== 悩みの提示（提案・未承認のコピー。2026-11-27 競合比較：なおき・Runway・30.f・QDP が FV直後に悩みを列挙） ===== -->
 <section class="worries">
   <div class="wrap">
-    <div class="head">
+    <div class="head" data-reveal>
       <div class="en">CHECK</div>
       <h2>こんなことありませんか？</h2>
     </div>
@@ -418,60 +490,64 @@ function lpImgFallback(img) {
   </div>
 </section>
 
-<!-- ===== 2. 生活シーン ===== -->
-<section class="band">
+<!-- ===== 2. 生活シーン：1日のタイムライン（2026-12-02 Codexデザイン追補「同じ一人の生活を追う」） ===== -->
+<!-- 「一手の例」は無料診断の「明日からの一歩」とLINEのやりとり例から引用したイメージ -->
+<section class="day" id="day">
   <div class="wrap">
-    <div class="head">
-      <div class="en">YOUR DAYS</div>
+    <div class="head" data-reveal>
+      <div class="en">ONE DAY</div>
       <h2>どんな毎日でも<br>身体づくりは続けられる</h2>
     </div>
-    <div class="scenes">
-      <div class="scene">
-        <div class="photo"><span class="cap">写真（仮）</span><span class="fig"></span><img class="ph-img" src="../assets/lp/scene-1.jpg" alt="仕事の合間の昼食" loading="lazy" onerror="lpImgFallback(this)"></div>
-        <div class="body">
-          <div class="tag"><b>1</b>忙しい日中</div>
-          <p>自分のことはいつも後回し。そんな日にも、次の一手を用意しておく。</p>
+    <ol class="day-line">
+      <li class="day-item" data-reveal>
+        <div class="day-time"><b>12:30</b><span>忙しい日中</span></div>
+        <figure class="day-photo photo"><img class="ph-img" src="../assets/lp/scene-1.jpg" alt="仕事の合間に昼食をとる女性" loading="lazy" width="1200" height="900" onerror="lpImgFallback(this)"></figure>
+        <div class="day-body">
+          <p class="day-text">自分のことはいつも後回し。そんな日にも、次の一手を用意しておく。</p>
+          <p class="day-move"><span>この日の一手（例）</span>昼の麺やおにぎりに、サラダチキンかゆで卵を1つ足す</p>
         </div>
-      </div>
-      <div class="scene">
-        <div class="photo"><span class="cap">写真（仮）</span><span class="fig"></span><img class="ph-img" src="../assets/lp/scene-2.jpg" alt="残業の日の夜" loading="lazy" onerror="lpImgFallback(this)"></div>
-        <div class="body">
-          <div class="tag"><b>2</b>残業続き</div>
-          <p>遅い日が続く前提で、先に選び方まで整えておく。</p>
+      </li>
+      <li class="day-item" data-reveal>
+        <div class="day-time"><b>21:30</b><span>残業続き</span></div>
+        <figure class="day-photo photo"><img class="ph-img" src="../assets/lp/scene-2.jpg" alt="残業帰りに食事を選ぶ男性" loading="lazy" width="1200" height="900" onerror="lpImgFallback(this)"></figure>
+        <div class="day-body">
+          <p class="day-text">遅い日が続く前提で、先に選び方まで整えておく。</p>
+          <p class="day-move"><span>この日の一手（例）</span>コンビニでは、カップのサラダか具だくさんのスープを1つ足す</p>
         </div>
-      </div>
-      <div class="scene">
-        <div class="photo"><span class="cap">写真（仮）</span><span class="fig"></span><img class="ph-img" src="../assets/lp/scene-3.jpg" alt="予定のある週末" loading="lazy" onerror="lpImgFallback(this)"></div>
-        <div class="body">
-          <div class="tag"><b>3</b>予定のある週末</div>
-          <p>予定がある週も、楽しむ前提で提案しておく。</p>
+      </li>
+      <li class="day-item" data-reveal>
+        <div class="day-time"><b>SAT</b><span>予定のある週末</span></div>
+        <figure class="day-photo photo"><img class="ph-img" src="../assets/lp/scene-3.jpg" alt="週末に友人と食事を楽しむ女性" loading="lazy" width="1200" height="900" onerror="lpImgFallback(this)"></figure>
+        <div class="day-body">
+          <p class="day-text">予定がある週も、楽しむ前提で提案しておく。</p>
+          <p class="day-move"><span>この日の一手（例）</span>楽しんで大丈夫。最初の一口は、野菜かお刺身から</p>
         </div>
-      </div>
-    </div>
+      </li>
+    </ol>
   </div>
 </section>
 
 <!-- ===== 3. サービスの3本柱 ===== -->
 <section>
   <div class="wrap">
-    <div class="head">
+    <div class="head" data-reveal>
       <div class="en">WHAT WE DO</div>
       <h2>忙しいあなたの毎日に<br>先回りするボディメイク</h2>
     </div>
     <div class="pillars">
-      <div class="pillar">
+      <div class="pillar" data-reveal>
         <div class="num">POINT 01</div>
         <div class="label">先回りの提案</div>
         <h3>来週の予定から<br>身体づくりを始める</h3>
         <p>会議・出張・会食など、1週間の予定をふまえて、食事の方針を先に考えます。</p>
       </div>
-      <div class="pillar">
+      <div class="pillar" data-reveal>
         <div class="num">POINT 02</div>
         <div class="label">変化の見える化</div>
         <h3>体重だけじゃない<br>鏡に映る変化を一緒に確かめる</h3>
         <p>身体のライン、服の着心地、体調。数字に出にくい変化も一緒に見ていきます。</p>
       </div>
-      <div class="pillar">
+      <div class="pillar" data-reveal>
         <div class="num">POINT 03</div>
         <div class="label">その都度の調整</div>
         <h3>予定が変わっても<br>身体づくりは止めない</h3>
@@ -484,25 +560,25 @@ function lpImgFallback(img) {
 <!-- ===== 4. 毎週の面談とLINE ===== -->
 <section class="dark">
   <div class="wrap">
-    <div class="head">
+    <div class="head" data-reveal>
       <div class="en">HOW IT WORKS</div>
       <h2>毎週の面談で気持ちを整え<br>LINEで毎日を支える</h2>
     </div>
     <p class="lead">サポートは、毎週30分のオンライン面談とLINEの2つ。食事の報告や数字の確認だけで終わらせず、まずあなたの気持ちを受け止めるところから始めます。</p>
     <div class="ways">
-      <div class="way">
+      <div class="way" data-reveal>
         <svg viewBox="0 0 56 56" aria-hidden="true"><rect x="7" y="11" width="42" height="28" rx="3"/><path d="M20 47h16M28 39v8"/><circle cx="28" cy="22" r="5"/><path d="M19 34c2-4 5-6 9-6s7 2 9 6"/></svg>
         <div class="label">毎週30分・オンライン面談</div>
         <h3>気持ちを受け止め<br>自分のクセに気づく</h3>
         <p>うまくいったこと、つまずいたこと。その背景にある考え方や行動のクセを一緒に見つけ、来週の予定に合わせた小さな一手を決めます。</p>
       </div>
-      <div class="way">
+      <div class="way" data-reveal>
         <svg viewBox="0 0 56 56" aria-hidden="true"><path d="M10 14h36a3 3 0 0 1 3 3v18a3 3 0 0 1-3 3H26l-9 8v-8h-7a3 3 0 0 1-3-3V17a3 3 0 0 1 3-3z"/><path d="M18 24h20M18 30h12"/></svg>
         <div class="label">LINE</div>
         <h3>困ったときに相談できる<br>こちらからも先回りする</h3>
         <p>食事の写真を毎日送る必要はありません。迷ったときに気軽に相談でき、こちらからも生活の変化を見越して提案します。</p>
       </div>
-      <div class="way">
+      <div class="way" data-reveal>
         <svg viewBox="0 0 56 56" aria-hidden="true"><rect x="9" y="12" width="38" height="34" rx="3"/><path d="M9 21h38M19 8v8M37 8v8"/><path d="M18 30h4M26 30h4M34 30h4M18 37h4M26 37h4"/></svg>
         <div class="label">週ごとの計画</div>
         <h3>残業も外食も<br>予定に入れて考える</h3>
@@ -536,20 +612,20 @@ function lpImgFallback(img) {
 <!-- コースごとの説明は「提案」（docs/lp-current-direction.md 2.） -->
 <section class="mist" id="courses">
   <div class="wrap">
-    <div class="head">
+    <div class="head" data-reveal>
       <div class="en">COURSES</div>
       <h2>期間は<br>1・2・3か月から選べます</h2>
     </div>
     <p class="muted">今の生活を全部変えなくても、変わり始められる。頑張りを増やすのではなく、あなたの毎日に合うやり方を一緒に見つけます。どのコースも、毎週30分の面談とLINEで伴走します。</p>
     <div class="courses">
-      <div class="course">
+      <div class="course" data-reveal>
         <div class="len">1<small>か月</small></div>
         <div class="price">19,800<small>円（税込）</small></div>
         <div class="monitor">初期モニター5名限定　9,900円</div>
         <h3>生活を知り<br>最初の改善を見つける</h3>
         <p>今の食事・生活・気持ちを一緒に整理し、あなたに合う最初の一手を見つけます。</p>
       </div>
-      <div class="course recommend">
+      <div class="course recommend" data-reveal>
         <span class="badge">おすすめ</span>
         <div class="len">2<small>か月</small></div>
         <div class="price">37,800<small>円（税込）</small><span class="pm">（月あたり 18,900円）</span></div>
@@ -557,7 +633,7 @@ function lpImgFallback(img) {
         <h3>実践しながら<br>自分に合う形に整える</h3>
         <p>外食や仕事の波の中で実践し、うまくいかなかったことも材料にして調整します。</p>
       </div>
-      <div class="course">
+      <div class="course" data-reveal>
         <div class="len">3<small>か月</small></div>
         <div class="price">53,400<small>円（税込）</small><span class="pm">（月あたり 17,800円）</span></div>
         <div class="monitor">初期モニター5名限定　26,700円</div>
@@ -613,7 +689,7 @@ function lpImgFallback(img) {
 <!-- ===== 6. プロフィール ===== -->
 <section>
   <div class="wrap">
-    <div class="head">
+    <div class="head" data-reveal>
       <div class="en">ABOUT</div>
       <h2>完璧な毎日じゃなくていい<br>あなたの現実から<br>一緒に変えていく</h2>
     </div>
@@ -634,7 +710,7 @@ function lpImgFallback(img) {
 <!-- ===== 7. 事例 ===== -->
 <section class="mist narrow">
   <div class="wrap">
-    <div class="head">
+    <div class="head" data-reveal>
       <div class="en">STORIES</div>
       <h2>サポートの事例</h2>
     </div>
@@ -648,7 +724,7 @@ function lpImgFallback(img) {
 <!-- ===== よくある質問 ===== -->
 <section class="narrow">
   <div class="wrap">
-    <div class="head">
+    <div class="head" data-reveal>
       <div class="en">FAQ</div>
       <h2>よくある質問</h2>
     </div>
@@ -669,7 +745,7 @@ function lpImgFallback(img) {
 <!-- ===== 開始までの流れ（docs/lp-current-direction.md 3. の導線） ===== -->
 <section class="mist narrow">
   <div class="wrap">
-    <div class="head">
+    <div class="head" data-reveal>
       <div class="en">STEPS</div>
       <h2>はじめるまでの流れ</h2>
     </div>
@@ -685,7 +761,7 @@ function lpImgFallback(img) {
 <!-- ===== 8. 無料個別相談 ===== -->
 <section class="final narrow" id="consult">
   <div class="wrap">
-    <div class="head">
+    <div class="head" data-reveal>
       <div class="en">FREE CONSULTATION</div>
       <h2>あなたの場合<br>何から変えればいいか<br>一緒に見つけませんか？</h2>
     </div>
@@ -741,6 +817,28 @@ document.querySelectorAll(".cta-line").forEach((a) => {
     a.textContent = a.dataset.off || (a.dataset.short ? "LINE受付は準備中" : "LINEの受付は準備中です");
   }
 });
+
+// スクロールで現れる・タイムラインの線が伸びる（動きを減らす設定では何もしない）
+(function () {
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const items = document.querySelectorAll("[data-reveal]");
+  if (reduce || !("IntersectionObserver" in window)) { items.forEach((el) => el.classList.add("is-in")); return; }
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } });
+  }, { rootMargin: "0px 0px -12% 0px" });
+  items.forEach((el) => io.observe(el));
+  const line = document.querySelector(".day-line");
+  if (!line) return;
+  let ticking = false;
+  const update = () => {
+    const r = line.getBoundingClientRect();
+    const p = Math.min(1, Math.max(0, (window.innerHeight * 0.6 - r.top) / r.height));
+    line.style.setProperty("--progress", p.toFixed(3));
+    ticking = false;
+  };
+  window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  update();
+})();
 </script>
 </body>
 </html>
