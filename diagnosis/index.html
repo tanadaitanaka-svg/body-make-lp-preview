@@ -125,6 +125,10 @@
   .label { display: inline-block; font-size: 12px; font-weight: 700; color: #fff; background: var(--accent); padding: 3px 12px; margin-bottom: 8px; }
   .label.sage { background: var(--sage-deep); }
   .priority h2 { font-size: 21px; font-weight: 900; }
+  .pick { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 14px; }
+  .pick button { border: 1.5px solid var(--sage); background: var(--surface); color: var(--sage-deep); font-weight: 700; font-size: 14px; padding: 8px 14px; border-radius: 4px; }
+  .pick button[aria-pressed="true"] { background: var(--sage); color: #fff; }
+  .action[hidden] { display: none; }
   .action { background: var(--sage-soft); border-left: 4px solid var(--sage); padding: 14px 16px; margin-top: 12px; font-weight: 500; }
   .cta-block { text-align: center; padding: 8px 0 24px; }
   .cta-block h2 { font-size: 21px; line-height: 1.6; font-weight: 900; }
@@ -259,6 +263,7 @@ function dgImgFallback(img) {
     <div class="card priority">
       <span class="label" id="pri-label">いちばん伸びしろがあるところ</span>
       <h2 id="pri-title"></h2>
+      <div class="pick" id="pri-pick" hidden></div>
       <p id="pri-text" style="margin:0"></p>
       <div class="action" id="pri-action"></div>
     </div>
@@ -454,11 +459,14 @@ function renderResult() {
   const low = sorted[0];
   const allPerfect = list.every((a) => a.score === 100);
   $("bars").innerHTML = list.map((a) =>
-    `<li class="${!allPerfect && a.key === low.key ? "low" : ""}"><span>${a.name}</span><span class="bar"><i style="width:${a.score}%"></i></span><span class="num">${a.score}</span></li>`
+    `<li class="${!allPerfect && a.score === low.score ? "low" : ""}"><span>${a.name}</span><span class="bar"><i style="width:${a.score}%"></i></span><span class="num">${a.score}</span></li>`
   ).join("");
 
   if (allPerfect) {
     // 6項目すべて100点：特定の改善点は出さず、今の習慣を続けるヒントを出す
+    $("pri-pick").hidden = true;
+    $("pri-pick").innerHTML = "";
+    $("pri-action").hidden = false;
     $("pri-label").textContent = "今の食べ方のよいところ";
     $("pri-title").textContent = "6つの視点すべてが整っています";
     $("pri-text").textContent = "今回の回答では、目立つ食事のクセは見つかりませんでした。忙しい中でも整った食べ方を続けられていること自体が、大きな強みです。";
@@ -469,11 +477,34 @@ function renderResult() {
       `<p style="margin:8px 0 0">体型や体調に気になる変化があれば、食事以外（睡眠・運動・ストレス）も含めて振り返ってみましょう。</p>`;
     return;
   }
-  $("pri-label").textContent = "いちばん伸びしろがあるところ";
   $("ins-label").textContent = "無意識かもしれない食事のクセ";
-  $("pri-title").textContent = low.name;
-  $("pri-text").textContent = low.text;
-  $("pri-action").textContent = "明日からの一歩：" + low.action;
+  const tied = list.filter((a) => a.score === low.score);
+  const pick = $("pri-pick");
+  if (tied.length > 1) {
+    // 最低点が同点：候補を並べて、本人に1つ選んでもらう
+    $("pri-label").textContent = "伸びしろの候補";
+    $("pri-title").textContent = `${tied.length}つが同じくらいの伸びしろです`;
+    $("pri-text").textContent = "どれから始めても大丈夫です。取り組みやすそうなものを1つ選ぶと、明日からの一歩が表示されます。";
+    $("pri-action").hidden = true;
+    pick.hidden = false;
+    pick.innerHTML = tied.map((a) => `<button type="button" aria-pressed="false" data-key="${a.key}">${a.name}</button>`).join("");
+    pick.querySelectorAll("button").forEach((btn) => btn.addEventListener("click", () => {
+      const a = areaOf(btn.dataset.key);
+      pick.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === btn ? "true" : "false"));
+      $("pri-text").textContent = a.text;
+      $("pri-action").textContent = "明日からの一歩：" + a.action;
+      $("pri-action").hidden = false;
+    }));
+  } else {
+    $("pri-label").textContent = "いちばん伸びしろがあるところ";
+    $("pri-title").textContent = low.name;
+    $("pri-text").textContent = low.text;
+    $("pri-action").textContent = "明日からの一歩：" + low.action;
+    $("pri-action").hidden = false;
+    pick.hidden = true;
+    pick.innerHTML = "";
+  }
+  const lowNames = tied.map((a) => `「${a.name}」`).join("");
 
   // 気づき：クセが強い（整い度60未満）視点の組み合わせ
   const weak = new Set(list.filter((a) => a.score < 60).map((a) => a.key));
@@ -482,9 +513,9 @@ function renderResult() {
   if (hits.length) {
     html = hits.map((h) => `<p style="margin:8px 0 0">${h.text}</p>`).join("");
   } else if (low.score >= 70) {
-    html = `<p style="margin:8px 0 0">全体として、大きなクセは少なめです。今の食べ方をベースに、「${low.name}」を少し整えると、さらに見た目の変化につながりやすくなります。</p>`;
+    html = `<p style="margin:8px 0 0">全体として、大きなクセは少なめです。今の食べ方をベースに、${lowNames}を少し整えると、さらに見た目の変化につながりやすくなります。</p>`;
   } else {
-    html = `<p style="margin:8px 0 0">「${low.name}」がいちばんの伸びしろです。一度に全部を直す必要はありません。まずは1つだけ、変えてみましょう。</p>`;
+    html = `<p style="margin:8px 0 0">${lowNames}がいちばんの伸びしろです。一度に全部を直す必要はありません。まずは1つだけ、変えてみましょう。</p>`;
   }
   $("insights").innerHTML = html;
 }
