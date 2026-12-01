@@ -115,10 +115,13 @@
   .logo small { font-family: "Noto Sans JP", sans-serif; font-size: 10px; font-weight: 500; color: var(--muted); letter-spacing: 0; }
   .head-link[aria-disabled="true"] { color: #8b9699; border-color: #c4ccce; background: none !important; }
   .to-diag-link { display: inline-block; margin-top: 14px; font-size: 14px; font-weight: 700; color: var(--teal-deep); }
+  .to-diag-link small { display: block; font-size: 12px; font-weight: 500; color: var(--muted); }
   .to-diag { margin: 36px auto 0; max-width: 560px; background: var(--teal-tint); border: 2px solid var(--teal); padding: 24px 22px; text-align: center; }
   .to-diag-lead { font-weight: 900; font-size: 18px; line-height: 1.6; margin: 0 0 6px; }
   .to-diag-text { font-size: 14px; color: var(--muted); margin: 0 0 16px; }
-  .to-diag-btn { background: var(--teal); }
+  /* 無料診断の入口：LINE（緑）と見分けがつくよう、濃い色＋「LINE登録不要」 */
+  .btn-diag { background: #1f2c33 !important; color: #fff; flex-direction: column; gap: 2px; line-height: 1.4; }
+  .btn-diag .free-tag { display: inline-block; font-size: 11px; font-weight: 700; color: #1f2c33; background: #fff; padding: 1px 8px; border-radius: 2px; letter-spacing: .04em; }
   .step-link { display: inline-block; margin-left: 8px; font-weight: 700; color: var(--teal-deep); }
   .head-link { font-size: 13px; font-weight: 700; color: #fff; background: var(--line-green); text-decoration: none; border: 1.5px solid var(--line-green); border-radius: 4px; padding: 6px 12px; }
 
@@ -228,7 +231,8 @@
   .incl-box li { position: relative; padding-left: 1.6em; font-size: 15px; line-height: 1.7; margin: 6px 0; }
   .incl-box.yes li::before { content: "✓"; position: absolute; left: 0; color: var(--teal); font-weight: 900; }
   .incl-box.no li::before { content: "−"; position: absolute; left: 0; color: #7d898d; font-weight: 900; }
-  .incl-cta { margin-bottom: 28px; }
+  .incl-cta { margin-bottom: 0; }
+  .incl-note { text-align: center; margin: 8px 0 28px; }
   details.steps { background: var(--white); border: 1px solid var(--line); padding: 16px 18px; }
   .timeline { position: relative; list-style: none; margin: 20px 0 0; padding: 0 0 0 28px; }
   .timeline::before { content: ""; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px; background: var(--line); }
@@ -367,7 +371,7 @@ function lpImgFallback(img) {
 <header>
   <div class="wrap">
     <div class="logo"><img class="logo-img" src="../assets/lp/logo-script-h120.png" alt="&amp;life" width="76" height="40"></div>
-    <a class="head-link cta-line" data-off="LINE相談（準備中）" href="#">LINEで無料相談</a>
+    <a class="head-link cta-line" data-off="LINE（準備中）" href="#">LINEで友だち追加</a>
   </div>
 </header>
 
@@ -395,9 +399,9 @@ function lpImgFallback(img) {
       <!-- 提案（未承認）：誰向け・何のサービスかを一文で（2026-11-27 ブラッシュアップ） -->
       <p class="who">仕事や家庭を優先して、自分のことを後回しにしてきた方へ。<br>毎週のオンライン面談とLINEで、食事から整えるボディメイクです。</p>
       <p class="sub">期間は1・2・3か月から選べます。</p>
-      <a class="btn cta-line" href="#">無料で自分に合う方法を相談する</a>
-      <p class="cta-micro">LINEの友だち追加は無料です</p>
-      <a class="to-diag-link" href="../diagnosis/">まずは無料の食事クセ診断（約3分）から →</a>
+      <a class="btn cta-line" href="#">LINEで友だち追加する</a>
+      <p class="cta-micro">※面談予約の受付は準備中です。友だち追加は無料です。</p>
+      <a class="to-diag-link" href="../diagnosis/">まずは無料の食事クセ診断から →<small>約3分・LINE登録不要</small></a>
     </div>
   </div>
 </section>
@@ -420,8 +424,8 @@ function lpImgFallback(img) {
     <!-- 無料診断LPへの導線（2026-11-30） -->
     <div class="to-diag">
       <p class="to-diag-lead">何から変えればいいか<br>まずは自分のクセを知る</p>
-      <p class="to-diag-text">18問・約3分。登録なしで、6つの視点から今の食事のクセが分かります。</p>
-      <a class="btn to-diag-btn" href="../diagnosis/">無料の食事クセ診断をはじめる</a>
+      <p class="to-diag-text">18問・約3分。<strong>LINE登録不要</strong>で、6つの視点から今の食事のクセが分かります。</p>
+      <a class="btn btn-diag" href="../diagnosis/"><span class="free-tag">LINE登録不要</span>無料の食事クセ診断をはじめる</a>
     </div>
   </div>
 </section>
@@ -592,7 +596,8 @@ function lpImgFallback(img) {
         </ul>
       </div>
     </div>
-    <a class="btn cta-line incl-cta" href="#">無料相談で、自分に合う期間を決める</a>
+    <a class="btn cta-line incl-cta" href="#">LINEで友だち追加する</a>
+    <p class="cta-micro incl-note">※面談予約の受付は準備中です。友だち追加は無料です。</p>
 
     <details class="steps">
       <summary>3か月コースの進み方（例）</summary>
@@ -681,7 +686,7 @@ function lpImgFallback(img) {
       <h2>はじめるまでの流れ</h2>
     </div>
     <ol class="flow-steps">
-      <li><b>STEP 1</b><h3>無料の食事クセ診断（任意）</h3><p>18問・約3分。今の食べ方のクセを知るところから。<a class="step-link" href="../diagnosis/">診断をはじめる →</a></p></li>
+      <li><b>STEP 1</b><h3>無料の食事クセ診断（任意）</h3><p>18問・約3分・LINE登録不要。今の食べ方のクセを知るところから。<a class="step-link" href="../diagnosis/">診断をはじめる →</a></p></li>
       <li><b>STEP 2</b><h3>LINEで友だち追加</h3><p>友だち追加は無料です。<span class="prep">相談予約の受付は準備中</span></p></li>
       <li><b>STEP 3</b><h3>無料個別相談（30分・オンライン）</h3><p>目指したい姿と今の生活を整理し、最初の一歩をお持ち帰りいただきます。</p></li>
       <li><b>STEP 4</b><h3>コースを選んでお申し込み</h3><p>1・2・3か月から、あなたに合う期間を選べます。</p></li>
@@ -712,8 +717,8 @@ function lpImgFallback(img) {
         <li>食事管理が難しくなるのは、どんなときか</li>
       </ol>
     </div>
-    <a class="btn cta-line" href="#">無料で自分に合う方法を相談する</a>
-    <span class="btn-sub">相談日時の予約方法は準備中です。まずはLINEで友だち追加してください。</span>
+    <a class="btn cta-line" href="#">LINEで友だち追加する</a>
+    <span class="btn-sub">※面談予約の受付は準備中です。友だち追加は無料です。</span>
   </div>
 </section>
 
@@ -729,7 +734,7 @@ function lpImgFallback(img) {
 
 <!-- 画面下に固定のボタン -->
 <nav class="sticky-cta" aria-label="お申し込み">
-  <a class="s-line cta-line" data-short="1" href="#">LINEで無料相談</a>
+  <a class="s-line cta-line" data-short="1" href="#">LINEで友だち追加</a>
   <a class="s-plan" href="#courses">コースを見る ▼</a>
 </nav>
 

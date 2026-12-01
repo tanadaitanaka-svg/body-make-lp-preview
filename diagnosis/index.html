@@ -46,6 +46,10 @@
     transition: opacity .2s;
   }
   .btn:hover { opacity: .9; }
+  /* 無料診断の入口：LINE（緑）と見分けがつくよう、濃い色＋「LINE登録不要」 */
+  .btn-diag { background: #1f2c33 !important; color: #fff; display: flex; flex-direction: column; align-items: center; gap: 2px; line-height: 1.4; }
+  .btn-diag .free-tag { display: inline-block; font-size: 11px; font-weight: 700; color: #1f2c33; background: #fff; padding: 1px 8px; border-radius: 2px; letter-spacing: .04em; }
+
   .btn.ghost { background: var(--surface); color: var(--ink); border: 1.5px solid var(--ink); }
   .btn.line { background: var(--line-green); }
   .btn[aria-disabled="true"] { background: #a9b1b4; pointer-events: none; }
@@ -194,8 +198,8 @@ function dgImgFallback(img) {
       <!-- 写真：assets/lp/diagnosis-hero.jpg（なければ .png）。どちらもなければ枠ごと消す -->
       <figure class="hero-photo"><img src="../assets/lp/diagnosis-hero.jpg" alt="忙しく働く、きれいめな服装の女性と男性" onerror="dgImgFallback(this)"></figure>
       <p><span class="nw">忙しい毎日の食べ方を、</span><span class="nw">6つの視点で見える化。</span><br>まずは「自分のクセ」を知るところから。</p>
-      <div class="chips"><span class="chip">全18問</span><span class="chip">約3分</span><span class="chip">無料</span><span class="chip">登録なしで結果表示</span></div>
-      <button class="btn" id="start-btn">無料で診断をはじめる</button>
+      <div class="chips"><span class="chip">全18問</span><span class="chip">約3分</span><span class="chip">無料</span><span class="chip">LINE登録不要</span><span class="chip">すぐに結果表示</span></div>
+      <button class="btn btn-diag" id="start-btn"><span class="free-tag">LINE登録不要</span>無料で診断をはじめる</button>
     </div>
 
     <div class="top-cards">
