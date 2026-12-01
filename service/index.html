@@ -403,6 +403,68 @@
     .btn, .btn::after { transition: none; }
     .day-line::after { transition: none; }
   }
+
+  /* =========================================================
+     2026-12-02 B＋C案：物語の章はロゴの深緑×ライム、悩みはタップ式
+     ========================================================= */
+  :root { --forest: #0b3f24; --forest-2: #0f4d2e; --lime: #c9f36b; }
+  /* 悩み：タップできるチェック */
+  .worry-hint { text-align: center; font-size: 13px; color: var(--muted); margin: -16px 0 16px; }
+  .worry-list li { padding: 0; background: none; }
+  .worry-list li::before { content: none; }
+  .worry-btn {
+    width: 100%; text-align: left; font: inherit; font-weight: 700; font-size: 15px; line-height: 1.7; color: var(--ink);
+    background: var(--mist); border: 2px solid transparent; padding: 14px 16px 14px 50px; position: relative; cursor: pointer;
+    transition: background .2s, border-color .2s, transform .2s var(--ease);
+  }
+  .worry-btn::before { content: ""; position: absolute; left: 14px; top: 50%; width: 22px; height: 22px; transform: translateY(-50%); border: 2px solid #9fb2b5; background: #fff; box-sizing: border-box; transition: all .2s; }
+  .worry-btn[aria-pressed="true"] { background: var(--teal-tint); border-color: var(--teal); }
+  .worry-btn[aria-pressed="true"]::before { background: var(--teal); border-color: var(--teal); content: "✓"; color: #fff; font-size: 13px; display: grid; place-items: center; }
+  .worry-btn:hover { transform: translateX(2px); }
+  .worry-result { max-width: 560px; margin: 20px auto 0; background: var(--forest); color: #fff; padding: 20px; }
+  .wr-label { margin: 0 0 10px; font-size: 12px; font-weight: 700; color: var(--lime); letter-spacing: .08em; }
+  .wr-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .wr-list li { border-top: 1px solid rgba(255,255,255,.18); padding-top: 12px; }
+  .wr-list li:first-child { border-top: 0; padding-top: 0; }
+  .wr-list b { display: block; font-family: "Montserrat", "Noto Sans JP", sans-serif; color: var(--lime); font-size: 13px; margin-bottom: 2px; }
+  .wr-list p { margin: 0 0 6px; font-size: 14px; line-height: 1.8; }
+  .wr-list a { color: #fff; font-size: 13px; font-weight: 700; }
+
+  /* 物語の章：深緑の背景、ライムの時刻 */
+  .day { background: var(--forest); color: #fff; }
+  .day .head h2 { color: #fff; }
+  .day .head .en { color: var(--lime); }
+  .day .head h2::after { background: var(--lime); }
+  .day-line::before { background: rgba(255,255,255,.18); }
+  .day-line::after { background: var(--lime); }
+  .day-item::before { background: var(--forest); border-color: var(--lime); }
+  .day-time b { color: var(--lime); }
+  .day-time span { color: #fff; }
+  .day-text { color: #fff; }
+  .day-move { background: #fff; color: var(--ink); border: 0; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+  .day-photo { box-shadow: 0 20px 50px rgba(0,0,0,.35); }
+  .day-photo .ph-img { transition: transform 1.4s var(--ease); }
+  .day-item.is-in .day-photo .ph-img { transform: scale(1.02); }
+
+  /* 固定の時計 */
+  .clock {
+    position: sticky; top: 0; z-index: 20; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0;
+    margin: 0 -20px 36px; padding: 10px 20px 0; background: rgba(11,63,36,.92); backdrop-filter: blur(8px);
+  }
+  .clock a { color: rgba(255,255,255,.55); text-decoration: none; display: flex; align-items: baseline; gap: 6px; justify-content: center; padding-bottom: 10px; transition: color .3s; }
+  .clock a b { font-family: "Montserrat", sans-serif; font-size: 16px; font-variant-numeric: tabular-nums; }
+  .clock a span { font-size: 11px; font-weight: 700; }
+  .clock a.on { color: var(--lime); }
+  .day-item, #what, #how { scroll-margin-top: 72px; }
+  .clock-bar { grid-column: 1 / -1; display: block; height: 3px; background: rgba(255,255,255,.15); }
+  .clock-bar i { display: block; height: 3px; width: calc(100% * var(--progress, 0)); background: var(--lime); }
+  @media (min-width: 960px) {
+    .clock { margin: 0 auto 64px; max-width: 520px; border-radius: 999px; padding: 10px 24px 0; overflow: hidden; top: 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .worry-btn, .worry-btn::before, .day-photo .ph-img, .clock a { transition: none; }
+    .day-item.is-in .day-photo .ph-img { transform: none; }
+  }
 </style>
 <script>
 document.documentElement.classList.add("js");
@@ -479,13 +541,19 @@ function lpImgFallback(img) {
       <div class="en">CHECK</div>
       <h2>こんなことありませんか？</h2>
     </div>
+    <!-- 2026-12-02 C案：悩みをタップすると、合う場面と一手が下に出る（一手は既存の文言から） -->
+    <p class="worry-hint">当てはまるものをタップしてください</p>
     <ul class="worry-list">
-      <li>仕事や家庭を優先して、自分のことはいつも後回し</li>
-      <li>残業や外食が続くと、食事が乱れてしまう</li>
-      <li>何をどう食べればいいのか、もう分からない</li>
-      <li>「また続かなかった」と、自分を責めてしまう</li>
-      <li>前は似合っていた服が、しっくりこなくなってきた</li>
+      <li><button type="button" class="worry-btn" aria-pressed="false" data-target="day-1" data-scene="12:30 忙しい日中" data-move="昼の麺やおにぎりに、サラダチキンかゆで卵を1つ足す。後回しの日にも、次の一手を先に用意しておきます。">仕事や家庭を優先して、自分のことはいつも後回し</button></li>
+      <li><button type="button" class="worry-btn" aria-pressed="false" data-target="day-2" data-scene="21:30 残業続き" data-move="コンビニでは、カップのサラダか具だくさんのスープを1つ足す。遅い日が続く前提で、選び方まで整えておきます。">残業や外食が続くと、食事が乱れてしまう</button></li>
+      <li><button type="button" class="worry-btn" aria-pressed="false" data-target="how" data-scene="毎週の面談" data-move="翌週の残業・外食・家庭の予定をうかがい、無理なく続けられる食事と行動を一緒に組み立てます。">何をどう食べればいいのか、もう分からない</button></li>
+      <li><button type="button" class="worry-btn" aria-pressed="false" data-target="how" data-scene="毎週の面談" data-move="面談ではまず気持ちを受け止めます。つまずいた背景を一緒に整理して、次の小さな一手を決めます。">「また続かなかった」と、自分を責めてしまう</button></li>
+      <li><button type="button" class="worry-btn" aria-pressed="false" data-target="what" data-scene="変化の見える化" data-move="体重だけでなく、身体のラインや服の着心地の変化を一緒に確かめていきます。">前は似合っていた服が、しっくりこなくなってきた</button></li>
     </ul>
+    <div class="worry-result" id="worry-result" aria-live="polite" hidden>
+      <p class="wr-label">あなたに合いそうな一手</p>
+      <ul class="wr-list" id="wr-list"></ul>
+    </div>
     <p class="worry-answer">ひとつでも当てはまったら<br>今の生活のままで できることから一緒に始めましょう</p>
   </div>
 </section>
@@ -498,8 +566,15 @@ function lpImgFallback(img) {
       <div class="en">ONE DAY</div>
       <h2>どんな毎日でも<br>身体づくりは続けられる</h2>
     </div>
+    <!-- B案：物語の章のあいだ上に固定される時計 -->
+    <nav class="clock" aria-label="1日の場面">
+      <a href="#day-1" data-for="day-1"><b>12:30</b><span>日中</span></a>
+      <a href="#day-2" data-for="day-2"><b>21:30</b><span>夜</span></a>
+      <a href="#day-3" data-for="day-3"><b>SAT</b><span>週末</span></a>
+      <i class="clock-bar"><i></i></i>
+    </nav>
     <ol class="day-line">
-      <li class="day-item" data-reveal>
+      <li class="day-item" id="day-1" data-reveal>
         <div class="day-time"><b>12:30</b><span>忙しい日中</span></div>
         <figure class="day-photo photo"><img class="ph-img" src="../assets/lp/scene-1.jpg" alt="仕事の合間に昼食をとる女性" loading="lazy" width="1200" height="900" onerror="lpImgFallback(this)"></figure>
         <div class="day-body">
@@ -507,7 +582,7 @@ function lpImgFallback(img) {
           <p class="day-move"><span>この日の一手（例）</span>昼の麺やおにぎりに、サラダチキンかゆで卵を1つ足す</p>
         </div>
       </li>
-      <li class="day-item" data-reveal>
+      <li class="day-item" id="day-2" data-reveal>
         <div class="day-time"><b>21:30</b><span>残業続き</span></div>
         <figure class="day-photo photo"><img class="ph-img" src="../assets/lp/scene-2.jpg" alt="残業帰りに食事を選ぶ男性" loading="lazy" width="1200" height="900" onerror="lpImgFallback(this)"></figure>
         <div class="day-body">
@@ -515,7 +590,7 @@ function lpImgFallback(img) {
           <p class="day-move"><span>この日の一手（例）</span>コンビニでは、カップのサラダか具だくさんのスープを1つ足す</p>
         </div>
       </li>
-      <li class="day-item" data-reveal>
+      <li class="day-item" id="day-3" data-reveal>
         <div class="day-time"><b>SAT</b><span>予定のある週末</span></div>
         <figure class="day-photo photo"><img class="ph-img" src="../assets/lp/scene-3.jpg" alt="週末に友人と食事を楽しむ女性" loading="lazy" width="1200" height="900" onerror="lpImgFallback(this)"></figure>
         <div class="day-body">
@@ -528,7 +603,7 @@ function lpImgFallback(img) {
 </section>
 
 <!-- ===== 3. サービスの3本柱 ===== -->
-<section>
+<section id="what">
   <div class="wrap">
     <div class="head" data-reveal>
       <div class="en">WHAT WE DO</div>
@@ -558,7 +633,7 @@ function lpImgFallback(img) {
 </section>
 
 <!-- ===== 4. 毎週の面談とLINE ===== -->
-<section class="dark">
+<section class="dark" id="how">
   <div class="wrap">
     <div class="head" data-reveal>
       <div class="en">HOW IT WORKS</div>
@@ -837,6 +912,48 @@ document.querySelectorAll(".cta-line").forEach((a) => {
     ticking = false;
   };
   window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  update();
+})();
+
+// C案：悩みをタップすると、合う場面と一手を表示
+(function () {
+  const btns = [...document.querySelectorAll(".worry-btn")];
+  const box = document.getElementById("worry-result"), list = document.getElementById("wr-list");
+  if (!btns.length || !box) return;
+  const render = () => {
+    const on = btns.filter((b) => b.getAttribute("aria-pressed") === "true");
+    box.hidden = on.length === 0;
+    list.innerHTML = "";
+    on.forEach((b) => {
+      const li = document.createElement("li");
+      const t = document.createElement("b"); t.textContent = b.dataset.scene;
+      const p = document.createElement("p"); p.textContent = b.dataset.move;
+      const a = document.createElement("a"); a.href = "#" + b.dataset.target; a.textContent = "くわしく見る ↓";
+      li.append(t, p, a); list.appendChild(li);
+    });
+  };
+  btns.forEach((b) => b.addEventListener("click", () => {
+    b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") === "true" ? "false" : "true");
+    render();
+  }));
+})();
+
+// B案：時計の表示を、いま見ている場面に合わせる
+(function () {
+  const links = [...document.querySelectorAll(".clock a")];
+  const line = document.querySelector(".day-line");
+  if (!links.length || !line) return;
+  const bar = document.querySelector(".clock-bar");
+  const update = () => {
+    const mid = window.innerHeight * 0.45;
+    let cur = links[0];
+    links.forEach((a) => { const el = document.getElementById(a.dataset.for); if (el && el.getBoundingClientRect().top < mid) cur = a; });
+    links.forEach((a) => a.classList.toggle("on", a === cur));
+    const r = line.getBoundingClientRect();
+    bar.style.setProperty("--progress", Math.min(1, Math.max(0, (mid - r.top) / r.height)).toFixed(3));
+  };
+  let tick = false;
+  window.addEventListener("scroll", () => { if (!tick) { tick = true; requestAnimationFrame(() => { update(); tick = false; }); } }, { passive: true });
   update();
 })();
 </script>
