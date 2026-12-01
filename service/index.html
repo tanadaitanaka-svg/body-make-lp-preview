@@ -114,15 +114,6 @@
   .brand-line { font-weight: 700; color: var(--teal-deep); }
   .logo small { font-family: "Noto Sans JP", sans-serif; font-size: 10px; font-weight: 500; color: var(--muted); letter-spacing: 0; }
   .head-link[aria-disabled="true"] { color: #8b9699; border-color: #c4ccce; background: none !important; }
-  .to-diag-link { display: inline-block; margin-top: 14px; font-size: 14px; font-weight: 700; color: var(--teal-deep); }
-  .to-diag-link small { display: block; font-size: 12px; font-weight: 500; color: var(--muted); }
-  .to-diag { margin: 36px auto 0; max-width: 560px; background: var(--teal-tint); border: 2px solid var(--teal); padding: 24px 22px; text-align: center; }
-  .to-diag-lead { font-weight: 900; font-size: 18px; line-height: 1.6; margin: 0 0 6px; }
-  .to-diag-text { font-size: 14px; color: var(--muted); margin: 0 0 16px; }
-  /* 無料診断の入口：LINE（緑）と見分けがつくよう、濃い色＋「LINE登録不要」 */
-  .btn-diag { background: #1f2c33 !important; color: #fff; flex-direction: column; gap: 2px; line-height: 1.4; }
-  .btn-diag .free-tag { display: inline-block; font-size: 11px; font-weight: 700; color: #1f2c33; background: #fff; padding: 1px 8px; border-radius: 2px; letter-spacing: .04em; }
-  .step-link { display: inline-block; margin-left: 8px; font-weight: 700; color: var(--teal-deep); }
   .head-link { font-size: 13px; font-weight: 700; color: #fff; background: var(--line-green); text-decoration: none; border: 1.5px solid var(--line-green); border-radius: 4px; padding: 6px 12px; }
 
   /* ---------- 1. ファーストビュー ---------- */
@@ -401,7 +392,6 @@ function lpImgFallback(img) {
       <p class="sub">期間は1・2・3か月から選べます。</p>
       <a class="btn cta-line" href="#">LINEで友だち追加する</a>
       <p class="cta-micro">※面談予約の受付は準備中です。友だち追加は無料です。</p>
-      <a class="to-diag-link" href="../diagnosis/">まずは無料の食事クセ診断から →<small>約3分・LINE登録不要</small></a>
     </div>
   </div>
 </section>
@@ -421,12 +411,6 @@ function lpImgFallback(img) {
       <li>前は似合っていた服が、しっくりこなくなってきた</li>
     </ul>
     <p class="worry-answer">ひとつでも当てはまったら<br>今の生活のままで できることから一緒に始めましょう</p>
-    <!-- 無料診断LPへの導線（2026-11-30） -->
-    <div class="to-diag">
-      <p class="to-diag-lead">何から変えればいいか<br>まずは自分のクセを知る</p>
-      <p class="to-diag-text">18問・約3分。<strong>LINE登録不要</strong>で、6つの視点から今の食事のクセが分かります。</p>
-      <a class="btn btn-diag" href="../diagnosis/"><span class="free-tag">LINE登録不要</span>無料の食事クセ診断をはじめる</a>
-    </div>
   </div>
 </section>
 
@@ -686,11 +670,10 @@ function lpImgFallback(img) {
       <h2>はじめるまでの流れ</h2>
     </div>
     <ol class="flow-steps">
-      <li><b>STEP 1</b><h3>無料の食事クセ診断（任意）</h3><p>18問・約3分・LINE登録不要。今の食べ方のクセを知るところから。<a class="step-link" href="../diagnosis/">診断をはじめる →</a></p></li>
-      <li><b>STEP 2</b><h3>LINEで友だち追加</h3><p>友だち追加は無料です。<span class="prep">相談予約の受付は準備中</span></p></li>
-      <li><b>STEP 3</b><h3>無料個別相談（30分・オンライン）</h3><p>目指したい姿と今の生活を整理し、最初の一歩をお持ち帰りいただきます。</p></li>
-      <li><b>STEP 4</b><h3>コースを選んでお申し込み</h3><p>1・2・3か月から、あなたに合う期間を選べます。</p></li>
-      <li><b>STEP 5</b><h3>毎週の面談とLINEで伴走スタート</h3><p>あなたの予定に合わせて、一緒に整えていきます。</p></li>
+      <li><b>STEP 1</b><h3>LINEで友だち追加</h3><p>友だち追加は無料です。<span class="prep">相談予約の受付は準備中</span></p></li>
+      <li><b>STEP 2</b><h3>無料個別相談（30分・オンライン）</h3><p>目指したい姿と今の生活を整理し、最初の一歩をお持ち帰りいただきます。</p></li>
+      <li><b>STEP 3</b><h3>コースを選んでお申し込み</h3><p>1・2・3か月から、あなたに合う期間を選べます。</p></li>
+      <li><b>STEP 4</b><h3>毎週の面談とLINEで伴走スタート</h3><p>あなたの予定に合わせて、一緒に整えていきます。</p></li>
     </ol>
   </div>
 </section>
@@ -702,10 +685,11 @@ function lpImgFallback(img) {
       <div class="en">FREE CONSULTATION</div>
       <h2>あなたの場合<br>何から変えればいいか<br>一緒に見つけませんか？</h2>
     </div>
-    <p>30分の無料個別相談で、目指したい姿と今の生活を整理し、明日からできる最初の一歩をお持ち帰りいただきます。</p>
+    <!-- 2026-12-01 ユーザー指定の文言 -->
+    <p>まずは無料で、あなたの現状を確認させていただきます。実際にいろいろとお聞きしながら、あなただけの今の体の状況から、まずはどんな一手を取ればいいのかをお話しさせていただきます。</p>
     <ul class="flow">
       <li><span class="min">5分</span><span>3か月後の理想の姿を聞かせてください</span></li>
-      <li><span class="min">10分</span><span>今の生活と、診断結果を一緒に整理します</span></li>
+      <li><span class="min">10分</span><span>今の生活と体の状況を一緒に整理します</span></li>
       <li><span class="min">10分</span><span>あなたに合う最初の一歩を提案します</span></li>
       <li><span class="min">5分</span><span>サービスとプランについてご説明します</span></li>
     </ul>
