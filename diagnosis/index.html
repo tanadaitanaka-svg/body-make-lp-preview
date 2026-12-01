@@ -129,6 +129,7 @@
   .cta-block { text-align: center; padding: 8px 0 24px; }
   .cta-block h2 { font-size: 21px; line-height: 1.6; font-weight: 900; }
   .to-service { font-size: 14px; font-weight: 700; color: var(--sage-deep); }
+  .prep-badge { display: inline-block; font-size: 12px; font-weight: 700; color: #fff; background: #7d898d; padding: 3px 12px; margin-bottom: 10px; }
   .cta-block p { color: var(--muted); font-size: 14px; }
   footer { text-align: center; padding: 24px 0 40px; font-size: 12px; color: var(--muted); }
 
@@ -186,7 +187,7 @@ function dgImgFallback(img) {
 <div class="preview-bar" role="note"><strong>TEST</strong>開発中・テスト版です。LINEの友だち追加はできますが、無料相談の予約・お申し込みはまだできません。</div>
 
 
-<header class="site-head"><div class="wrap"><div class="logo"><img class="logo-img" src="../assets/lp/logo-script-h120.png" alt="&amp;life" width="76" height="40"></div><a class="head-link" id="head-line" href="#" target="_blank" rel="noopener">LINEで無料相談</a></div></header>
+<header class="site-head"><div class="wrap"><div class="logo"><img class="logo-img" src="../assets/lp/logo-script-h120.png" alt="&amp;life" width="76" height="40"></div><a class="head-link" id="head-line" href="#" target="_blank" rel="noopener">LINEで友だち追加</a></div></header>
 
 <!-- ===== トップ ===== -->
 <section class="screen active" id="screen-top">
@@ -256,23 +257,24 @@ function dgImgFallback(img) {
 
     <div class="res-grid">
     <div class="card priority">
-      <span class="label">いちばん伸びしろがあるところ</span>
+      <span class="label" id="pri-label">いちばん伸びしろがあるところ</span>
       <h2 id="pri-title"></h2>
       <p id="pri-text" style="margin:0"></p>
       <div class="action" id="pri-action"></div>
     </div>
 
     <div class="card">
-      <span class="label sage">無意識かもしれない食事のクセ</span>
+      <span class="label sage" id="ins-label">無意識かもしれない食事のクセ</span>
       <div id="insights"></div>
     </div>
     </div>
 
     <div class="cta-block">
+      <span class="prep-badge">面談予約は準備中</span>
       <h2>あなたの生活に合わせた<br>改善について 無料相談する</h2>
-      <p>外食・コンビニ中心のままでもできる、<br>小さな一歩を栄養士がお届けします。</p>
+      <p>無料面談（30分・オンライン）の予約受付は、ただいま準備中です。<br>いまはLINEの友だち追加のみできます。</p>
       <a class="btn line" id="line-btn" href="#" target="_blank" rel="noopener">LINEで友だち追加する</a>
-      <p class="note" id="line-note">※面談予約の受付は準備中です。友だち追加は無料です。</p>
+      <p class="note" id="line-note">※友だち追加は無料です。</p>
       <button class="btn ghost" id="retry-btn" style="margin-top:16px">もう一度診断する</button>
       <p style="margin:20px 0 0"><a class="to-service" href="../service/">毎週の面談とLINEで伴走するサービスを見る →</a></p>
     </div>
@@ -450,10 +452,25 @@ function renderResult() {
 
   const sorted = [...list].sort((a, b) => a.score - b.score);
   const low = sorted[0];
+  const allPerfect = list.every((a) => a.score === 100);
   $("bars").innerHTML = list.map((a) =>
-    `<li class="${a.key === low.key ? "low" : ""}"><span>${a.name}</span><span class="bar"><i style="width:${a.score}%"></i></span><span class="num">${a.score}</span></li>`
+    `<li class="${!allPerfect && a.key === low.key ? "low" : ""}"><span>${a.name}</span><span class="bar"><i style="width:${a.score}%"></i></span><span class="num">${a.score}</span></li>`
   ).join("");
 
+  if (allPerfect) {
+    // 6項目すべて100点：特定の改善点は出さず、今の習慣を続けるヒントを出す
+    $("pri-label").textContent = "今の食べ方のよいところ";
+    $("pri-title").textContent = "6つの視点すべてが整っています";
+    $("pri-text").textContent = "今回の回答では、目立つ食事のクセは見つかりませんでした。忙しい中でも整った食べ方を続けられていること自体が、大きな強みです。";
+    $("pri-action").textContent = "続けるためのヒント：予定が詰まる週や外食が続く日の「いつもの選び方」を1つ決めておくと、忙しい時期にも崩れにくくなります。";
+    $("ins-label").textContent = "今の習慣を続けるために";
+    $("insights").innerHTML =
+      `<p style="margin:8px 0 0">習慣は、生活が変わったときに崩れやすくなります。異動や繁忙期、季節の変わり目には、もう一度この診断で確かめてみてください。</p>` +
+      `<p style="margin:8px 0 0">体型や体調に気になる変化があれば、食事以外（睡眠・運動・ストレス）も含めて振り返ってみましょう。</p>`;
+    return;
+  }
+  $("pri-label").textContent = "いちばん伸びしろがあるところ";
+  $("ins-label").textContent = "無意識かもしれない食事のクセ";
   $("pri-title").textContent = low.name;
   $("pri-text").textContent = low.text;
   $("pri-action").textContent = "明日からの一歩：" + low.action;
@@ -483,7 +500,7 @@ if (LINE_URL) {
   $("line-btn").textContent = "LINEの受付は準備中です";
   $("line-note").textContent = "※LINE公式アカウントを準備しています。";
   $("head-line").setAttribute("aria-disabled", "true");
-  $("head-line").textContent = "LINE相談（準備中）";
+  $("head-line").textContent = "LINE（準備中）";
 }
 </script>
 </body>
