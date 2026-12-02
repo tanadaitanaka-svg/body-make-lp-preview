@@ -210,6 +210,13 @@
   .line-perks li { display: grid; grid-template-columns: 2.1em 1fr; gap: 8px; align-items: baseline; font-size: 14px; line-height: 1.7; color: var(--ink); }
   .line-perks li b { font-family: "Montserrat", sans-serif; font-size: 12px; color: var(--line-green); }
   .line-perks strong { font-weight: 900; background: linear-gradient(transparent 62%, rgba(6,199,85,.18) 62%); }
+
+  /* 2026-12-02 PC：質問画面を画面の縦中央に */
+  @media (min-width: 960px) {
+    #screen-quiz.active { min-height: calc(100vh - 61px); display: flex; flex-direction: column; justify-content: center; padding-bottom: 6vh; box-sizing: border-box; }
+    #screen-quiz .wrap { width: 100%; }
+    .q-text { font-size: 24px; }
+  }
 </style>
 <script>
 // 写真：.jpg → .png の順で探し、どちらもなければ枠ごと消す
